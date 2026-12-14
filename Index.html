@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基因防酒害計劃｜個人化乙醛代謝與用藥風險學術評估報告</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.65; color: #1f2937; background: #f3f4f6; margin: 0; padding: 20px; }
+    .container { max-width: 720px; margin: 0 auto; background: #ffffff; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    h1 { font-size: 1.5rem; color: #111827; border-bottom: 2px solid #e5e7eb; padding-bottom: 12px; }
+    h2 { font-size: 1.15rem; color: #1e3a8a; margin-top: 28px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; }
+    .card-title { font-size: 0.85rem; color: #64748b; font-weight: 600; }
+    .card-value { font-size: 1.75rem; font-weight: 700; color: #0f172a; margin: 6px 0; }
+    .card-unit { font-size: 0.85rem; color: #475569; }
+    .alert-box { padding: 16px; border-radius: 10px; margin: 16px 0; font-weight: 500; }
+    .risk-low { background: #ecfdf5; border-left: 5px solid #10b981; color: #065f46; }
+    .risk-mid { background: #fffbeb; border-left: 5px solid #f59e0b; color: #92400e; }
+    .risk-high { background: #fef2f2; border-left: 5px solid #ef4444; color: #991b1b; }
+    .drug-box { background: #eff6ff; border-left: 5px solid #3b82f6; padding: 16px; border-radius: 10px; color: #1e40af; }
+    .disclaimer { background: #f9fafb; border: 1px dashed #9ca3af; padding: 14px; border-radius: 8px; font-size: 0.85rem; color: #4b5563; margin-top: 24px; }
+    .ref-list { font-size: 0.85rem; color: #4b5563; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>基因防酒害計劃｜個人化乙醛代謝與用藥風險報告</h1>
+    <p>本報告依據您填寫的生理反應門檻、體液分布參數、酒精攝取當量及近期用藥紀錄進行綜合藥物動力學推估。</p>
+
+    <div class="metric-grid">
+      <div class="card">
+        <div class="card-title">乙醛累積風險指標 (Acetaldehyde Index)</div>
+        <div class="card-value" id="score-val">--</div>
+        <div class="card-unit">單位：pts（無因次相對風險指數）</div>
+      </div>
+      <div class="card">
+        <div class="card-title">純酒精攝取總當量 (Pure Ethanol Mass)</div>
+        <div class="card-value" id="grams-val">--</div>
+        <div class="card-unit">單位：g（公克，1 標準杯 ≈ 10 g）</div>
+      </div>
+      <div class="card">
+        <div class="card-title">預估基礎代謝清除時間 (Clearance Time)</div>
+        <div class="card-value" id="time-val">--</div>
+        <div class="card-unit">單位：hr（小時，依平均速率 8 g/hr 推估）</div>
+      </div>
+    </div>
+
+    <div id="risk-banner" class="alert-box">載入風險評估中...</div>
+
+    <h2>一、 近期藥物交互作用評估（Drug-Alcohol Interaction）</h2>
+    <div class="drug-box" id="drug-val">未檢出近期高風險藥物交互作用紀錄。</div>
+
+    <h2>二、 指標單位與參數定義說明</h2>
+    <ul>
+      <li><strong>乙醛累積風險指標（pts，Points）</strong>：本系統建立之無因次（Dimensionless）綜合加權指數，整合低劑量臉紅門檻、交感神經症狀權重、Widmark 體液分布修正因子及藥物抑制係數。分數越高代表體內乙醛（Acetaldehyde）暫時性堆積之風險越高。</li>
+      <li><strong>純酒精攝取當量（g，Grams）</strong>：依據公式 <code>飲用體積 (mL) × 酒精體積濃度 (% ABV) × 0.789 g/mL（乙醇比重）</code> 換算之純乙醇質量。</li>
+      <li><strong>預估基礎代謝時間（hr，Hours）</strong>：健康成人肝臟乙醇去氫酶（ADH）平均零級動力學清除速率約為 <code>7～10 g/hr</code>。若個體帶有 <em>ALDH2*2</em> 變異基因或併用特定抗生素，乙醛清除半衰期將顯著延長，實際完全清除時間可能高於此基礎推估值。</li>
+    </ul>
+
+    <div class="disclaimer">
+      <strong>醫療與衛教免責聲明（Medical Disclaimer）：</strong><br>
+      本系統所計算之風險指標與代謝推估結果，係基於流行病學問卷與群體藥物動力學模型所進行之<strong>初步風險篩檢與衛教建議，並非百分之百之臨床確診</strong>。實際基因型態仍須以醫院或實驗室之 <em>ALDH2</em> (rs671) 基因檢測為準；若您正在服用處方藥物或出現嚴重不適，請務必諮詢專業醫師或藥師，切勿僅憑本數據作為飲酒或停藥之唯一依據。
+    </div>
+
+    <h2>三、 學術文獻與模型參考依據（References）</h2>
+    <ol class="ref-list">
+      <li>Brooks, P. J., Enoch, M. A., Goldman, D., Li, T. K., & Yokoyama, A. (2009). The alcohol flushing response: an unrecognized risk factor for esophageal cancer from alcohol consumption. <em>PLoS Medicine</em>, 6(3), e50.</li>
+      <li>Yokoyama, A., et al. (2003). Alcohol flushing, <em>ALDH2</em> genotype, and risk for esophageal squamous cell carcinoma in Japanese men. <em>Cancer Epidemiology, Biomarkers & Prevention</em>, 12(11), 1227-1233.（酒精臉紅問卷與低劑量觸發篩檢法依據）</li>
+      <li>Widmark, E. M. P. (1932). <em>Die theoretischen Grundlagen und die praktische Verwendbarkeit der gerichtlich-medizinischen Alkoholbestimmung</em>. Urban & Schwarzenberg.（人體體液分布係數與乙醇濃度動力學基礎）</li>
+      <li>Mergenhagen, K. A., Wattengel, B. A., Skelly, M. K., Clark, C. M., & Russo, T. A. (2020). Fact versus Fiction: a Review of the Evidence behind Alcohol and Antibiotic Interactions. <em>Antimicrobial Agents and Chemotherapy</em>, 64(3), e02167-19.（頭孢菌素類與硝基咪唑類抗生素之雙硫侖樣反應機轉）</li>
+    </ol>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const score = parseFloat(params.get('score')) || 0;
+    const grams = parseFloat(params.get('grams')) || 0;
+    const drugNote = params.get('drug');
+
+    document.getElementById('score-val').textContent = score.toFixed(2);
+    document.getElementById('grams-val').textContent = grams.toFixed(1);
+    document.getElementById('time-val').textContent = (grams / 8.0).toFixed(1);
+
+    const banner = document.getElementById('risk-banner');
+    if (score < 10) {
+      banner.className = 'alert-box risk-low';
+      banner.innerHTML = '🟢 <strong>低度累積風險推測</strong>：依目前參數推估，您的乙醛代謝機能可能較為穩定，但仍建議控制飲酒總量並適時補充水分。';
+    } else if (score <= 22) {
+      banner.className = 'alert-box risk-mid';
+      banner.innerHTML = '🟡 <strong>中度累積風險警戒</strong>：推估體內可能已出現一定程度的乙醛累積或藥物交互負荷，建議放慢飲酒速率並避免續杯。';
+    } else {
+      banner.className = 'alert-box risk-high';
+      banner.innerHTML = '🔴 <strong>高度累積風險提示</strong>：依症狀門檻與參數推估，您可能具有較高的 <em>ALDH2</em> 酵素活性降低風險（或疊加藥物抑制效應），建議立即停止飲酒並多喝水休息。';
+    }
+
+    if (drugNote && drugNote.trim() !== '') {
+      document.getElementById('drug-val').textContent = drugNote;
+    }
+  </script>
+</body>
+</html>
